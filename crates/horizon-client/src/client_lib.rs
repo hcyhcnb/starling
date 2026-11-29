@@ -207,6 +207,8 @@ pub mod title;
 pub mod toasts;
 pub mod touch;
 pub mod ui_theme;
+/// Chinese for the launcher's interface text (Starling's own addition).
+pub mod i18n;
 pub mod vanillagen;
 pub mod viewed_levels_net;
 pub mod voxel_occlusion;
