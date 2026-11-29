@@ -642,6 +642,8 @@ impl<'a> Ui<'a> {
     }
     /// The advance of `text` in dp.
     pub fn measure(&self, face: Face, size: f32, text: &str) -> f32 {
+        let text = crate::i18n::t(text);
+        let text = text.as_str();
         let px = (size * self.density * 4.0).round() / 4.0;
         Self::layout(
             self.atlas,
@@ -667,6 +669,8 @@ impl<'a> Ui<'a> {
         color: u32,
         text: &str,
     ) -> f32 {
+        let text = crate::i18n::t(text);
+        let text = text.as_str();
         let px = (size * self.density * 4.0).round() / 4.0;
         let (x0, y0) = (self.px_x(x), self.px_y(y));
         let draw_line = if color >> 24 != 0 { Some(line) } else { None };
