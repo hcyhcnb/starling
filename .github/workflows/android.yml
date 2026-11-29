@@ -36,7 +36,7 @@ on:
         type: boolean
         default: false
 permissions:
-  contents: read
+  contents: write
 env:
   RELEASE_BUILD: ${{ (github.repository == 'starling-client/starling' && (startsWith(github.ref, 'refs/tags/v') || inputs.release_key)) && 'true' || 'false' }}
   PREVIEW: ${{ !(github.repository == 'starling-client/starling' && (startsWith(github.ref, 'refs/tags/v') || inputs.release_key)) && 'true' || 'false' }}
@@ -156,6 +156,16 @@ jobs:
           # A test build with the release key installs over a release: anyone may download a public
           # repository's artifacts, so it goes after a day.
           retention-days: ${{ inputs.release_key && 1 || 90 }}
+      # 汉化版：把这台机器下载不便的大 APK 发布成 release 附件（支持断点续传）。
+      - name: Publish the arm64 APK to the zh release
+        if: matrix.abi == 'arm64-v8a'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag=zh-build
+          gh release view "$tag" >/dev/null 2>&1 || \
+            gh release create "$tag" --title "Starling 汉化版" --notes "Starling 0.9.0 汉化 APK（arm64-v8a，Preview 包）" --target starling
+          gh release upload "$tag" target/android/starling-*.apk --clobber
       # The library with its symbols, to read the frames of native crashes in diagnostic ZIPs
       # (docs/android-diagnostics.md). Builds with native mods don't make one.
       - uses: actions/upload-artifact@v4
